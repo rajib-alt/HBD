@@ -1,0 +1,130 @@
+@font-face{font-family:Body;src:url(../assets/fonts/NotoSansBengali-Regular.ttf)}
+@font-face{font-family:Display;src:url(../assets/fonts/NotoSerifBengali-Regular.ttf)}
+@font-face{font-family:Body;src:url(../assets/fonts/NotoSansBengali-Bold.ttf);font-weight:700}
+*{box-sizing:border-box}
+:root{--cream:#fff1dc;--pink:#ffc0ce;--u:1vh;--u:1svh;--u:1dvh}
+body,html,main,section,#sky,#shower{margin:0;overflow:hidden;overscroll-behavior:none}
+body{background:#11112b;color:var(--cream);font:1.125rem/1.65 Body,'Hind Siliguri',sans-serif}
+main{height:100vh;height:100svh;height:100dvh;position:relative}
+#sky,#shower,section,.lake,.garden,#stars{position:absolute;inset:0;pointer-events:none}
+#sky{background:linear-gradient(#0c1029,#26204b 42%,#604072 65%,#db8794 85%,#20192f)}
+#sky:before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 43%,#ed8ea43b,transparent 51%);animation:breathe 8s ease-in-out infinite alternate}
+.lake{top:69%;background:url(../assets/images/decorations/lake.svg) center/100% 100%}
+.garden{inset:auto auto -2% -2%;width:min(48vw,49vh);aspect-ratio:1.025;background:url(../assets/images/decorations/garden.svg) center/contain no-repeat}
+.right{left:auto;right:-3%;transform:scaleX(-1) rotate(-8deg);transform-origin:center bottom;width:min(44vw,42vh)}
+.moon{position:absolute;left:14%;top:10%;width:clamp(44px,7vmin,85px);aspect-ratio:1;border-radius:50%;box-shadow:inset 11px -9px 0 #ffdfa6;transform:rotate(-16deg);filter:drop-shadow(0 0 12px #ffbd7799)}
+.star,.petal,.confetti{position:absolute;width:2px;height:2px;border-radius:50%;background:#ffe1a7;animation:twinkle 3s var(--d) infinite alternate}
+.star:nth-child(4n){box-shadow:0 0 7px 1px #f9ad77;width:3px;height:3px}
+.star:nth-child(9n){width:12px;height:16px;clip-path:polygon(50% 0,59% 40%,100% 50%,59% 60%,50% 100%,41% 60%,0 50%,41% 40%)}
+.petal{width:10px;height:17px;border-radius:100% 0 90% 10%;background:linear-gradient(50deg,#e682a080,#ffd8d8);animation:drift 10s calc(-3s * var(--i)) infinite alternate ease-in-out}
+section{pointer-events:auto;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:max(12px,env(safe-area-inset-top)) max(18px,env(safe-area-inset-right)) max(12px,env(safe-area-inset-bottom)) max(18px,env(safe-area-inset-left));animation:arrive .55s ease-out}
+section>*{flex-shrink:0}
+[hidden]{display:none!important}
+h1,h2,p,figure{margin:0;font-weight:400}
+h1,h2{font-family:Display,serif;line-height:1.45;text-wrap:balance}
+h1{font-size:clamp(1.8rem,7.6vw,3.25rem);outline:none}
+p{color:#fbe5ed;text-wrap:balance;max-width:30rem;margin:10px auto;text-shadow:0 2px 5px #301536}
+button{font:700 1.075rem/1.4 Body,sans-serif;color:#431c37;background:linear-gradient(165deg,#ffdbd1,#ffafbf);padding:14px 28px;border:1px solid #ffe1c9;border-radius:50px;min-height:50px;min-width:50px;cursor:pointer;touch-action:manipulation;user-select:none;box-shadow:0 6px 23px #26102d55,inset 0 -2px 2px #bc577244;display:inline-flex;align-items:center;justify-content:center;gap:11px;transition:transform .17s}
+button:active{transform:scale(.96)}
+button:focus-visible{outline:3px solid #fff;outline-offset:4px}
+button svg{width:23px;fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.7}
+#motion{position:absolute;right:max(12px,env(safe-area-inset-right));top:max(10px,env(safe-area-inset-top));z-index:4;background:transparent;box-shadow:none;padding:0;border:none;color:#ffebd7}
+#motion svg{border:1px solid #ffdfcf66;width:36px;padding:7px;border-radius:50%;background:#17132f66}
+.still #motion path:first-child,body:not(.still) #motion path:last-child{display:none}
+#welcome{padding-bottom:calc(8 * var(--u))}
+.envelope{width:min(85vw,calc(49 * var(--u)),450px);animation:float 5s infinite alternate ease-in-out;filter:drop-shadow(0 13px 19px #1c0b3666)}
+#welcome h1{font-size:clamp(3.5rem,min(15vw,10vh),6.2rem);line-height:1.28;text-shadow:0 2px 24px #ffbc9b55}
+h2{font-size:clamp(1.39rem,5.7vw,2rem);max-width:21em;margin:10px auto 0}
+#welcome p{margin:12px auto clamp(23px,4vh,40px)}
+#welcome p,#welcome h2,#celebration>*{animation:arrive .68s .15s backwards}
+article{position:relative;max-width:31rem;width:100%;background:linear-gradient(115deg,#ffead9,#fff7e9 57%,#f7ded0);color:#56263c;padding:clamp(26px,5vh,52px) clamp(23px,6vw,46px);border-radius:6px;box-shadow:0 16px 56px #14092966,inset 0 0 0 8px #ffefdd,inset 0 0 0 9px #cf997f;margin-bottom:3.5vh}
+article:before,.bouquet{content:"";background:url(../assets/images/decorations/garden.svg) center/contain no-repeat;transform:rotate(90deg);position:absolute;width:80px;height:80px;top:-22px;left:-15px}
+article h1{font-size:clamp(1.62rem,6.3vw,2.15rem);color:#943958}
+article p{color:inherit;text-shadow:none;font-size:clamp(1rem,2.18vh,1.2rem);margin:1em auto;animation:arrive .5s .2s backwards}
+article p:nth-child(2){animation-delay:.38s}
+article p:nth-child(n+3){animation-delay:.53s}
+article p:last-child{color:#913553;margin-bottom:0;font-weight:700}
+#finalLetter article{text-align:left}
+#finalLetter article:before{right:-12px;left:auto;transform:rotate(180deg)}
+#finalLetter p{text-wrap:pretty}
+footer{text-align:right;margin-top:12px;font:1.35rem Display;color:#933253}
+footer:after{content:"";display:inline-block;margin-left:9px;width:20px;height:18px;background:#ba5366;clip-path:path("M10 17C-12 2 7 -5 10 5C14 -5 32 2 10 17")}
+#cake p{font-size:1.0625rem;max-width:25em}
+#dessert{position:relative;display:block;background:radial-gradient(#ffc47745,transparent 70%);border:none;box-shadow:none;width:min(86vw,calc(44 * var(--u)),415px);padding:0;margin:1vh 0}
+#dessert img{display:block;width:100%}
+#dessert i{position:absolute;top:3%;height:12%;width:6%;left:47%;background:radial-gradient(ellipse at 50% 75%,white 10%,#ffed82 35%,#ff8a32 75%);border-radius:70% 30% 65% 40%;transform-origin:bottom;animation:flicker .45s infinite alternate;box-shadow:0 0 18px 7px #ffae4499,0 0 44px 15px #ffc86440}
+#dessert i+i{top:10%;left:32.3%;animation-delay:-.2s}
+#dessert i:last-child{left:61.7%;animation-delay:-.34s}
+#cake.out i{animation:snuff .46s forwards}
+#cake #status{font-size:1rem;min-height:3.3em;margin:0 auto 15px}
+.plain,#memories nav button{display:flex;color:white;background:#251736b8;border:1px solid #ffdcdc88;box-shadow:none;margin:11px auto 0;font-size:1rem;padding:11px 19px}
+.pulse{animation:pulse 1.2s infinite alternate}
+#celebration:before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(circle,#ffb97650,transparent 64%);animation:arrive 1s}
+#celebration{isolation:isolate}
+.bouquet{position:static;width:min(38vw,20vh);height:min(38vw,20vh);transform:rotate(-45deg);margin-bottom:2vh}
+strong{display:block;font:normal clamp(4rem,17vw,7rem)/1.35 Display;color:var(--pink)}
+#celebration p{margin:1vh auto 4vh}
+#shower{animation:expire 2.4s forwards}
+.confetti{left:50%!important;top:45%!important;width:7px;height:13px;border-radius:1px;animation:burst 1.95s ease-out forwards}
+.confetti:nth-child(3n){background:#fb8cae}
+.confetti:nth-child(3n+1){background:#c9b6ff}
+figure{background:var(--cream);color:#50283a;padding:10px;margin:2vh 0 1vh;transform:rotate(-1deg)}
+#photo{height:45vh;height:45dvh;width:min(80vw,480px);position:relative}
+#photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;animation:appear .32s}
+#photo img.fade{opacity:0;transition:opacity .32s}
+figcaption{margin-top:8px}
+nav{display:flex;align-items:center;gap:14px;margin-bottom:2vh}
+#memories nav button{margin:0}
+section.leaving{animation:exit .27s forwards}
+@keyframes exit{to{opacity:0;transform:translateY(-10px)}}
+@keyframes arrive{from{opacity:0;translate:0 14px}}
+@keyframes appear{from{opacity:0;scale:.985}}
+@keyframes breathe{to{transform:scale(1.18);opacity:.63}}
+@keyframes pulse{to{box-shadow:0 0 0 9px #ffccca44}}
+@keyframes float{to{transform:translateY(-9px) rotate(2deg)}}
+@keyframes drift{from{transform:translate(-20px,-10vh) rotate(-20deg)}to{transform:translate(32px,13vh) rotate(235deg)}}
+@keyframes twinkle{to{opacity:.19;transform:scale(.65)}}
+@keyframes flicker{from{transform:skew(-8deg) scale(.95)}to{transform:skew(5deg) scale(.86,1.09)}}
+@keyframes snuff{to{transform:skew(35deg) scale(.05);opacity:0}}
+@keyframes burst{0%{transform:scale(.2)}38%{transform:translate(calc(var(--x)*.77),calc(var(--y)*-1)) rotate(284deg)}100%{transform:translate(var(--x),60vh) rotate(780deg);opacity:0}}
+@keyframes expire{to{opacity:0}}
+@media(max-width:640px){
+.lake{left:-40%;right:-40%}
+#welcome h2{max-width:13em}
+.moon{left:10%;top:8%}
+}
+@media(max-height:710px){
+article{padding:23px}
+article p{margin:.63em auto;font-size:1rem;line-height:1.5}
+#cake p{margin:4px auto;font-size:1rem}
+#dessert{width:min(65vw,37dvh)}
+#cake #status{margin-bottom:6px}
+h1{font-size:1.65rem}
+}
+@media(orientation:landscape) and (max-height:570px){
+section{padding:10px 7vw}
+#welcome,#cake,#birthdayMessage,#finalLetter{flex-direction:row;gap:3vw;padding-bottom:10px}
+.envelope{width:min(38vw,65dvh)}
+#welcome h1{font-size:3rem}
+#welcome h2{font-size:1.35rem}
+#cake,#memories{display:grid;grid-template-columns:40% 60%;gap:0 1rem;align-content:center}
+#dessert,figure{grid-column:1;grid-row:1/4;width:100%;margin:0}
+#photo{height:55dvh;width:100%}
+#memories>*:not(figure){justify-self:center}
+#cake p,#cake #status{font-size:1rem;line-height:1.35;margin:7px auto;min-height:0}
+button{font-size:1rem;padding:10px 16px}
+article{margin:0;max-width:62vw;padding:16px 22px}
+article p{font-size:1rem;line-height:1.36;margin:.4em auto}
+footer{margin:0;font-size:1rem}
+article:before{display:none}
+#finalLetter button,#birthdayMessage button{max-width:21vw}
+.bouquet{display:none}
+strong{font-size:3rem}
+}
+@media(max-height:590px) and (orientation:portrait){
+#dessert{width:30dvh}
+article p{line-height:1.35;margin:.44em auto}
+}
+.still *,.still *:before{animation:none!important;transition:none!important}
+.still #cake.out i{opacity:0}
+@media(prefers-reduced-motion:reduce){body:not(.ready) *{animation:none!important}}
